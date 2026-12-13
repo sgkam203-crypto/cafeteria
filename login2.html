@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Revisar sugerencias</title>
+</head>
+<body style="background-color: rgb(83, 235, 246);">
+  <center>
+    <h2>Solo personal autorizado</h2>
+    <p>Usuario:</p>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <p>Contraseña:</p>
+    <input type="password" id="clave" placeholder="Contraseña">
+    <br><br>
+    <button onclick="entrar()">Entrar</button>
+    <p id="mensaje"></p>
+    <br>
+    <button onclick="window.location.href='Menu.html'">Regresar al Menú</button>
+  </center>
+
+<script>
+function entrar() {
+  var usuarioCorrecto = "cecytem";
+  var claveCorrecta = "cafeteria";
+
+  var usuario = document.getElementById("usuario").value;
+  var clave = document.getElementById("clave").value;
+
+  if (usuario == usuarioCorrecto && clave == claveCorrecta) {
+    window.location.href = "ver_sugerencias.html";
+  } else {
+    document.getElementById("mensaje").innerHTML = "Usuario o contraseña incorrectos";
+  }
+}
+</script>
+</body>
+</html>

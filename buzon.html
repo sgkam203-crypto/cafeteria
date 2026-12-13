@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quejas y Sugerencias - Cafetería Escolar</title>
+</head>
+<body style="background-color: darkseagreen;">
+<center>
+<h1>Cafetería Escolar</h1>
+<h2>Quejas y Sugerencias</h2>
+<p>Cuéntanos qué pasó, es anónimo.</p>
+
+<form>
+  <label>Escribe tu queja o sugerencia:</label><br>
+  <textarea id="sugerencia" rows="5" cols="40" placeholder="Escribe aquí..."></textarea><br><br>
+
+  <button type="button" onclick="enviar()">Enviar</button>
+  </center>
+ 
+</form>
+<script>
+  function enviar() {
+    let texto = document.getElementById("sugerencia").value;
+    if (texto == "") {
+      alert("Escribe algo primero");
+      return;
+    }
+    let lista = JSON.parse(localStorage.getItem("sugerencias")) || [];
+    lista.push(texto);
+    localStorage.setItem("sugerencias", JSON.stringify(lista));
+alert("gracias por tu sugerencia");
+document.getElementById("sugerencia").value="";
+}
+</script>
+
+</body>
+</html>

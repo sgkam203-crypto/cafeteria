@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cafetería Escolar - Sugerencias</title>
+</head>
+<body style="background-color:darkseagreen; text-align:center; font-family:serif;">
+  <center>
+  <h1>Cafetería Escolar</h1>
+  <h2>Quejas y Sugerencias Recibidas</h2>
+  <ul id="lista" style="list-style:none;"></ul>
+  <br>
+  <button onclick="window.location.href='buzon.html'">Regresar al buzón</button>
+  </center>
+
+  <script>
+    let lista = JSON.parse(localStorage.getItem("sugerencias")) || [];
+    let ul = document.getElementById("lista");
+    if (lista.length == 0) {
+      ul.innerHTML = "<li>Todavía no hay sugerencias</li>";
+    } else {
+      lista.forEach(function(sug) {
+        let li = document.createElement("li");
+        li.textContent = sug;
+        li.style = "background:white; margin:10px; padding:10px; border-radius:8px;";
+        ul.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

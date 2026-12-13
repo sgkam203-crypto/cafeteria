@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pedidos</title>
+</head>
+<body style="background-image: url('fondo3.jpg.png'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;"></body>
+<center>
+<h1>Cafetería Escolar</h1>
+
+<label>Nombre del alumno:</label><br>
+<input type="text" id="nombre" placeholder="tu nombre"><br><br>
+
+<label>Grupo:</label><br>
+<select id="grupo">
+  <option>101</option><option>102</option><option>103</option><option>104</option><option>105</option><option>106</option><option>107</option>
+  <option>201</option><option>202</option><option>203</option><option>204</option><option>205</option><option>206</option><option>207</option>
+  <option>301</option><option>302</option><option>303</option><option>304</option><option>305</option><option>306</option><option>307</option>
+    <option>401</option><option>402</option><option>403</option><option>404</option><option>405</option><option>406</option><option>407</option>
+    <option>501</option><option>502</option><option>503</option><option>504</option><option>505</option><option>506</option><option>507</option>
+    <option>601</option><option>602</option><option>603</option><option>604</option><option>605</option><option>606</option><option>607</option>
+</select><br><br>
+
+<label>Especialidad:</label><br>
+<select id="especialidad">
+  <option>Programación</option>
+  <option>Mecatronica</option>
+  <option>Mantenimiento automotriz</option>
+  <option>Instrumentacion</option>
+</select><br><br>
+<label>¿A qué hora vas a recoger tu pedido?</label><br>
+<input type="time" id="hora"><br><br>
+<label>¿Qué vas a pedir?</label><br>
+<select id="pedido1">
+  <option value="0">realiza tu pedido</option>
+  <option value="40">Tortas - $40</option>
+  <option value="40">Hamburguesas - $40</option>
+  <option value="40">Pambazos - $40</option>
+  <option value="20">Tamales - $20</option>
+  <option value="50">Enchiladas - $50</option>
+  <option value="50">Chilaquiles - $50</option>
+  <option value="45">Pozole - $45</option>
+  <option value="35">Muffins de chocolate - $35</option>
+  <option value="20">Galletas - $20</option>
+  <option value="18">Barritas - $18</option>
+  <option value="20">Pay de queso - $20</option>
+  <option value="10">Galletas pequeñas - $10</option>
+  <option value="20">Vasitos de fruta - $20</option>
+  <option value="5">Chicles - $5</option>
+  <option value="30">Papas - $30</option>
+  <option value="20">Patatinas - $20</option>
+  <option value="15">Gomitas - $15</option>
+  <option value="20">Chocolates - $20</option>
+  <option value="20">Leche santa clara - $20</option>
+  <option value="15">Agua chica - $15</option>
+  <option value="30">Agua grande - $30</option>
+  <option value="30">Agua grande de sabor - $30</option>
+  <option value="25">Cafe - $25</option>
+  <option value="25">Arizona de lata - $25</option>
+  <option value="25">Coca cola 355ml - $25</option>
+  <option value="40">Maruchan - $40</option>
+  <option value="40">Tacos (la orden) - $40</option>
+</select><br>
+<label>Cantidad :</label><br>
+<input type="number" id="cantidad1" value="1"><br><br>
+
+<label>ELIGE TU OTRO PRODUCTO 
+  <P>(si no quieres otro, déjalo en realiza tu pedido)</P></label><br>
+<select id="pedido2">
+  <option value="0">realiza tu pedido</option>
+  <option value="40">Tortas - $40</option>
+  <option value="40">Hamburguesas - $40</option>
+  <option value="40">Pambazos - $40</option>
+  <option value="20">Tamales - $20</option>
+  <option value="50">Enchiladas - $50</option>
+  <option value="50">Chilaquiles - $50</option>
+  <option value="45">Pozole - $45</option>
+  <option value="35">Muffins de chocolate - $35</option>
+  <option value="20">Galletas - $20</option>
+  <option value="18">Barritas - $18</option>
+  <option value="20">Pay de queso - $20</option>
+  <option value="10">Galletas pequeñas - $10</option>
+  <option value="20">Vasitos de fruta - $20</option>
+  <option value="5">Chicles - $5</option>
+  <option value="30">Papas - $30</option>
+  <option value="20">Patatinas - $20</option>
+  <option value="15">Gomitas - $15</option>
+  <option value="20">Chocolates - $20</option>
+  <option value="20">Leche santa clara - $20</option>
+  <option value="15">Agua chica - $15</option>
+  <option value="30">Agua grande - $30</option>
+  <option value="30">Agua grande de sabor - $30</option>
+  <option value="25">Cafe - $25</option>
+  <option value="25">Arizona de lata - $25</option>
+  <option value="25">Coca cola 355ml - $25</option>
+  <option value="40">Maruchan - $40</option>
+  <option value="40">Tacos (la orden) - $40</option>
+</select><br>
+<label>Cantidad :</label><br>
+<input type="number" id="cantidad2" value="1"><br><br>
+
+<h2 id="total">Total a pagar: $0</h2>
+
+<button type="button" onclick="guardarPedido()">enviar pedido</button>
+
+</center>
+
+<script>
+function calcularTotal() {
+  var p1 = Number(document.getElementById("pedido1").value);
+  var c1 = Number(document.getElementById("cantidad1").value);
+  var p2 = Number(document.getElementById("pedido2").value);
+  var c2 = Number(document.getElementById("cantidad2").value);
+  var total = (p1 * c1) + (p2 * c2);
+  document.getElementById("total").innerHTML = "Total a pagar: $" + total;
+  return total;
+}
+document.getElementById("pedido1").onchange = calcularTotal;
+document.getElementById("cantidad1").oninput = calcularTotal;
+document.getElementById("pedido2").onchange = calcularTotal;
+document.getElementById("cantidad2").oninput = calcularTotal;
+calcularTotal();
+
+function guardarPedido() {
+  var nombre = document.getElementById("nombre").value;
+  var grupo = document.getElementById("grupo").value;
+  var especialidad = document.getElementById("especialidad").value;
+  var hora = document.getElementById("hora").value;
+  var texto1 = document.getElementById("pedido1").options[document.getElementById("pedido1").selectedIndex].text;
+  var c1 = document.getElementById("cantidad1").value;
+  var texto2 = document.getElementById("pedido2").options[document.getElementById("pedido2").selectedIndex].text;
+  var c2 = document.getElementById("cantidad2").value;
+  var total = calcularTotal();
+ var pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+  var texto = "Alumno: " + nombre + " | Grupo: " + grupo + " | Especialidad: " + especialidad + " | Hora de recogida: " + hora + "| Pidió: " + texto1 + " x " + c1;
+  if (document.getElementById("pedido2").value != "0") {
+    texto += " + " + texto2 + " x " + c2;
+  }
+  texto += " | TOTAL: $" + total;
+  pedidos.push(texto);
+  localStorage.setItem("pedidos", JSON.stringify(pedidos));
+
+  alert("Pedido guardado. Total: $" + total);
+  window.location.href = "Menu.html";
+}
+</script>
+</body>
+</html>

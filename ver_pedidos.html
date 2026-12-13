@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cafetería Escolar - Pedidos</title>
+</head>
+<body style="background-color:rgb(188, 143, 185); text-align:center; font-family:serif;">
+  <center>
+  <h1>Cafetería Escolar</h1>
+  <h2>Pedidos Recibidos</h2>
+  <ul id="lista" style="list-style:none; padding:0;"></ul>
+  <br>
+<button onclick="limpiarPedidos()">Limpiar Pedidos</button>
+<br><br>
+  <button onclick="window.location.href='Menu.html'">Regresar al Menú</button>
+  </center>
+
+  <script>
+    let pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+    let ul = document.getElementById("lista");
+
+    if (pedidos.length == 0) {
+      ul.innerHTML = "<li>Todavía no hay pedidos</li>";
+    } else {
+      pedidos.forEach(function(pedido) {
+        let li = document.createElement("li");
+        li.style = "background:white; margin:10px; padding:10px; border-radius:8px; text-align:left;";
+
+        // Si el pedido es solo texto, lo muestra tal cual
+        // Si es un objeto con nombre y producto, lo muestra bonito
+        if (typeof pedido === "string") {
+          li.textContent = pedido;
+        } else {
+          li.textContent = "Nombre: " + (pedido.nombre || "") + 
+                           " | Pedido: " + (pedido.pedido || pedido.producto || "") + 
+                           " | Cantidad: " + (pedido.cantidad || "");
+        }
+        ul.appendChild(li);
+      });
+    }
+    function limpiarPedidos() {
+  let confirmar = confirm("¿Seguro que quieres borrar todos los pedidos?");
+  if (confirmar) {
+    localStorage.removeItem("pedidos");
+    document.getElementById("lista").innerHTML = "<li>Todavía no hay pedidos</li>";
+    alert("Pedidos limpiados");
+  }
+}
+  </script>
+</body>
+</html>
